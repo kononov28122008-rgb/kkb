@@ -1,0 +1,278 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+}
+
+body {
+    background: linear-gradient(145deg, #fec9d1 0%, #ffb3c6 100%);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Segoe UI', 'Quicksand', system-ui, -apple-system, 'Helvetica Neue', sans-serif;
+    padding: 20px;
+}
+
+/* мобильный контейнер — узкий, карточный */
+.love-card {
+    max-width: 480px;
+    width: 100%;
+    margin: 0 auto;
+    background: rgba(255, 248, 245, 0.95);
+    backdrop-filter: blur(0px);
+    border-radius: 56px;
+    box-shadow: 0 25px 45px rgba(199, 48, 88, 0.25), 0 0 0 1px rgba(255, 255, 255, 0.6) inset;
+    overflow: hidden;
+    padding: 24px 22px 36px;
+    transition: all 0.2s ease;
+}
+
+/* шапка с сердечками */
+.header-love {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.title {
+    font-size: 2rem;
+    font-weight: 700;
+    background: linear-gradient(135deg, #e43b6f, #ff8c9e);
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+    letter-spacing: -0.3px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.floating-heart {
+    font-size: 2rem;
+    display: inline-block;
+    animation: heartbeat 1.4s infinite ease-in-out;
+    transform-origin: center;
+}
+
+@keyframes heartbeat {
+    0% { transform: scale(1); }
+    25% { transform: scale(1.2); }
+    40% { transform: scale(1); }
+    60% { transform: scale(1.1); }
+    100% { transform: scale(1); }
+}
+
+.sub {
+    color: #b34e6e;
+    font-weight: 500;
+    margin-top: 6px;
+    font-size: 0.9rem;
+    opacity: 0.8;
+}
+
+/* область вопроса */
+.question-area {
+    background: #fff0f3;
+    border-radius: 44px;
+    padding: 28px 16px;
+    margin: 16px 0 20px;
+    text-align: center;
+    box-shadow: 0 8px 0 #e4bac6;
+    transition: all 0.2s;
+}
+
+.question-text {
+    font-size: 1.65rem;
+    font-weight: 600;
+    color: #9f2e53;
+    line-height: 1.35;
+    word-break: break-word;
+}
+
+.emoji-q {
+    font-size: 2rem;
+    margin-right: 6px;
+}
+
+/* блок ответов (кнопки) */
+.answers-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin: 16px 0 18px;
+}
+
+/* анимируемая кнопка */
+.answer-btn {
+    background: white;
+    border: none;
+    padding: 18px 18px;
+    border-radius: 60px;
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: #ac3f63;
+    text-align: left;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    box-shadow: 0 6px 0 #e7cad4;
+    transition: all 0.1s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+    cursor: pointer;
+    width: 100%;
+    font-family: inherit;
+    letter-spacing: -0.2px;
+}
+
+/* анимация нажатия (активная фаза) */
+.answer-btn:active {
+    transform: translateY(4px);
+    box-shadow: 0 2px 0 #e7cad4;
+    transition: 0.02s linear;
+}
+
+/* ripple эффект через псевдоэлемент (доп. визуал) */
+.answer-btn {
+    position: relative;
+    overflow: hidden;
+}
+
+.answer-btn::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle, rgba(255,110,140,0.3) 0%, rgba(255,255,255,0) 80%);
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0);
+    transition: transform 0.3s, opacity 0.4s;
+    pointer-events: none;
+    border-radius: 60px;
+}
+
+.answer-btn:active::after {
+    transform: translate(-50%, -50%) scale(2);
+    opacity: 1;
+    transition: 0s;
+}
+
+.btn-icon {
+    font-size: 1.8rem;
+}
+
+/* область ответа с анимацией появления */
+.response-area {
+    background: #ffeef2;
+    border-radius: 36px;
+    padding: 18px 20px;
+    margin: 12px 0 18px;
+    text-align: center;
+    transition: all 0.3s ease;
+    border: 1px solid #ffc0d0;
+}
+
+.response-message {
+    font-size: 1.2rem;
+    font-weight: 500;
+    color: #b64566;
+    line-height: 1.4;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.response-emoji {
+    font-size: 1.8rem;
+    animation: bounceSoft 0.5s ease;
+}
+
+@keyframes bounceSoft {
+    0% { transform: scale(0.7); opacity: 0; }
+    80% { transform: scale(1.1); }
+    100% { transform: scale(1); opacity: 1; }
+}
+
+/* кнопка следующий вопрос */
+.next-btn {
+    background: #ff8aa7;
+    border: none;
+    width: 100%;
+    padding: 16px 20px;
+    border-radius: 50px;
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    box-shadow: 0 8px 0 #aa4e6e;
+    transition: 0.07s linear;
+    cursor: pointer;
+    margin-top: 10px;
+    font-family: inherit;
+}
+
+.next-btn:active {
+    transform: translateY(4px);
+    box-shadow: 0 4px 0 #aa4e6e;
+}
+
+/* счетчик вопросов */
+.counter {
+    text-align: center;
+    margin-top: 20px;
+    font-size: 0.8rem;
+    font-weight: 500;
+    background: rgba(255,215,225,0.7);
+    border-radius: 60px;
+    padding: 6px 10px;
+    display: inline-block;
+    width: auto;
+    color: #b45171;
+}
+
+.counter-wrap {
+    display: flex;
+    justify-content: center;
+}
+
+/* адаптивные мелочи */
+@media (max-width: 500px) {
+    .love-card {
+        padding: 18px 16px 28px;
+    }
+    .question-text {
+        font-size: 1.45rem;
+    }
+    .answer-btn {
+        padding: 14px 16px;
+        font-size: 1rem;
+    }
+    .btn-icon {
+        font-size: 1.6rem;
+    }
+    .response-message {
+        font-size: 1rem;
+    }
+}
+
+/* плавное появление ответа */
+.fade-response {
+    animation: fadeSlideUp 0.35s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+}
+
+@keyframes fadeSlideUp {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}

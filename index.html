@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes, viewport-fit=cover">
+    <title>Искры любви | Сердечные вопросы</title>
+    <!-- Подключаем отдельный CSS файл -->
+    <link rel="stylesheet" href="deepseek_css_20260529_34ad75.css">
+</head>
+<body>
+    <div class="love-card" id="app">
+        <div class="header-love">
+            <div class="title">
+                <span class="floating-heart">💖</span> Любовный тест
+                <span class="floating-heart" style="animation-delay: 0.3s;">💘</span>
+            </div>
+            <div class="sub">нажми на ответ — почувствуй магию 💌</div>
+        </div>
+
+        <!-- область вопроса -->
+        <div class="question-area">
+            <div class="question-text" id="questionText">
+                <span class="emoji-q">🤍</span> Загрузка...
+            </div>
+        </div>
+
+        <!-- блок кнопок с вариантами -->
+        <div class="answers-grid" id="answersContainer"></div>
+
+        <!-- область, где отображается ответ после выбора -->
+        <div class="response-area" id="responseArea" style="display: none;">
+            <div class="response-message" id="responseMessage">
+                <span>✨</span> <span id="responseText"></span> <span>✨</span>
+            </div>
+        </div>
+
+        <!-- кнопка для следующего вопроса -->
+        <button class="next-btn" id="nextBtn">
+            <span>💞</span> Следующий вопрос <span>💞</span>
+        </button>
+
+        <div class="counter-wrap">
+            <div class="counter" id="counterDisplay">Вопрос 1 из 5</div>
+        </div>
+    </div>
+
+    <!-- Подключаем отдельный JS файл -->
+    <script src="deepseek_javascript_20260529_d5745e.js"></script>
+</body>
+</html>
